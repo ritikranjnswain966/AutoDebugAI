@@ -1,51 +1,84 @@
-# AutoDebugAI
+# 🚀 AutoDebugAI
 
-AutoDebugAI is an intelligent, multi-language code review and debugging agent powered by Google's Gemini API. It automatically scans your project directories, identifies bugs, security vulnerabilities, and code quality issues, and applies fixes directly to your files.
+## AI-Powered Code Review & Auto Debugging Agent
 
-## Features
+AutoDebugAI is an intelligent multi-language debugging assistant powered by Google Gemini AI.
+It scans your project, detects bugs, security vulnerabilities, and code quality issues — then automatically applies fixes directly to your code.
 
-- **Multi-Language Support**: Debugs and fixes code in:
-  - JavaScript (`.js`, `.jsx`, `.ts`, `.tsx`)
-  - Python (`.py`)
-  - Java (`.java`)
-  - C / C++ (`.c`, `.cpp`)
-  - Ruby (`.rb`)
-  - PHP (`.php`)
-  - Web (HTML, CSS)
-- **Automated Fixes**: Doesn't just report issues—it rewrites the code to fix them.
-- **Context-Aware**: Understands the context of your codebase to provide relevant solutions.
+👉 **Less debugging. Faster development. Cleaner code.**
 
-## Prerequisites
+---
 
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- A Google Gemini API Key
+## ✨ Features
 
-## Installation
+### 🧠 Multi-Language Debugging
 
-1.  Clone the repository:
+Supports automatic detection and fixes for:
 
-    ```bash
-    git clone https://github.com/yourusername/AutoDebugAI.git
-    cd AutoDebugAI
-    ```
+- JavaScript / TypeScript (`.js`, `.jsx`, `.ts`, `.tsx`)
+- Python (`.py`)
+- Java (`.java`)
+- C / C++ (`.c`, `.cpp`)
+- Ruby (`.rb`)
+- PHP (`.php`)
+- HTML & CSS
 
-2.  Install dependencies:
+### ⚡ Automated Fix Engine
+Not just analysis — AutoDebugAI can:
 
-    ```bash
-    npm install
-    ```
+- Identify problems
+- Suggest improvements
+- Apply fixes automatically
 
-3.  **Configure API Key**:
-    - Create a `.env` file in the root directory.
-    - Add your API key:
-      ```env
-      API_KEY=your_gemini_api_key_here
-      ```
-    - **Important**: Ensure `src/index.js` is loading the key from `process.env`.
+This helps reduce manual debugging time significantly.
 
-## Usage
+### 🔍 Context-Aware Analysis
+Understands your project structure to provide:
 
-To run the agent on a specific directory:
+- Relevant fixes
+- Better code suggestions
+- Improved accuracy
+
+### 🔒 Security Issue Detection
+
+Detects common vulnerabilities like:
+
+- Hardcoded secrets
+- Injection attacks (SQLi, XSS)
+- Unsafe coding patterns
+
+---
+
+## 📦 Prerequisites
+
+Before installation make sure you have:
+
+- **Node.js** v18 or higher
+- **Google Gemini API Key**
+- **Git** installed
+
+---
+
+## ⚙️ Installation
+
+### 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/ritikranjnswain966/AutoDebugAI.git
+cd AutoDebugAI
+```
+
+### 2️⃣ Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+## 🚀 Usage
+
+Run on a specific directory:
 
 ```bash
 npm start <path-to-directory>
@@ -57,28 +90,52 @@ npm start <path-to-directory>
 npm start ./my-project
 ```
 
-If no directory is specified, it runs on the current directory:
+Run on current directory:
 
 ```bash
 npm start
 ```
 
-## Supported Issues
+---
 
-The agent looks for:
+## 🔑 API Key Setup
 
-- **Bugs**: Syntax errors, null pointer exceptions, logic errors.
-- **Security**: Hardcoded secrets, injection vulnerabilities (SQLi, XSS), unsafe functions.
-- **Code Quality**: Unused variables, poor naming conventions, inefficient logic, missing accessibility tags.
+When starting the application, you’ll be prompted:
 
-## License
+> **Please enter your Gemini API key:**
 
-This project is open-source and available under the [MIT License](LICENSE).
+- ✔ Used only for the current session
+- ✔ Not stored permanently
+- ✔ Keeps credentials safer
 
-## Support
+---
 
-If you encounter any issues or have questions, please open an issue in the GitHub repository.
+## 📊 Issues AutoDebugAI Detects
 
-## Contribution
+### 🐞 Bugs
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+- Syntax errors
+- Runtime crashes
+- Logical issues
+
+### 🔐 Security Risks
+
+- Hardcoded credentials
+- Injection vulnerabilities
+- Unsafe functions
+
+### 🧹 Code Quality Problems
+
+- Unused variables
+- Poor naming conventions
+- Inefficient logic
+- Missing accessibility tags
+
+---
+
+## 🎯 Ideal Use Cases
+
+- Debugging large projects
+- Learning clean coding practices
+- Security checks before deployment
+- Automating code reviews
