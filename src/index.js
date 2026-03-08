@@ -1,108 +1,20 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import readline from "readline";
-import fs from "fs/promises";
-import path from "path";
+import { tools } from "./tools.js";
 
-const rl = readline.createInterface({
-  input: process.stdin,
-  output: process.stdout,
-});
-
-const apiKey = await new Promise((resolve) => {
-  rl.question("Please enter your Gemini API key: ", (answer) => {
-    rl.close();
-    resolve(answer.trim());
+function promptApiKey() {
+  const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout,
   });
-});
 
-const ai = new GoogleGenAI({ apiKey });
-
-// ============================================
-// TOOL FUNCTIONS
-// ============================================
-
-async function listFiles({ directory }) {
-  const files = [];
-  const extensions = [
-    ".js",
-    ".jsx",
-    ".ts",
-    ".tsx",
-    ".html",
-    ".css",
-    ".py",
-    ".java",
-    ".c",
-    ".cpp",
-    ".rb",
-    ".php",
-  ];
-
-  async function scan(dir) {
-    try {
-      const items = await fs.readdir(dir); // Use async readdir
-
-      for (const item of items) {
-        const fullPath = path.join(dir, item);
-
-        // Skip node_modules, dist, build
-        if (
-          fullPath.includes("node_modules") ||
-          fullPath.includes("dist") ||
-          fullPath.includes("build")
-        )
-          continue;
-
-        const stat = await fs.stat(fullPath); // Use async stat
-
-        if (stat.isDirectory()) {
-          await scan(fullPath);
-        } else if (stat.isFile()) {
-          const ext = path.extname(item);
-          if (extensions.includes(ext)) {
-            files.push(fullPath);
-          }
-        }
-      }
-    } catch (error) {
-      console.error(`Error scanning directory ${dir}:`, error.message);
-      // Depending on requirements, might rethrow or return partial results
-    }
-  }
-
-  await scan(directory);
-  return { files };
+  return new Promise((resolve) => {
+    rl.question("Please enter your Gemini API key: ", (answer) => {
+      rl.close();
+      resolve(answer.trim());
+    });
+  });
 }
-
-async function readFile({ file_path }) {
-  try {
-    const content = await fs.readFile(file_path, "utf-8"); // Use async readFile
-    return { content };
-  } catch (error) {
-    console.error(`Error reading file ${file_path}:`, error.message);
-    return { error: error.message }; // Return error message instead of crashing
-  }
-}
-
-async function writeFile({ file_path, content }) {
-  try {
-    await fs.writeFile(file_path, content, "utf-8"); // Use async writeFile
-    return { success: true };
-  } catch (error) {
-    console.error(`Error writing file ${file_path}:`, error.message);
-    return { error: error.message }; // Return error message instead of crashing
-  }
-}
-
-// ============================================
-// TOOL REGISTRY
-// ============================================
-
-const tools = {
-  list_files: listFiles,
-  read_file: readFile,
-  write_file: writeFile,
-};
 
 // ============================================
 // TOOL DECLARATIONS
@@ -161,15 +73,13 @@ const writeFileTool = {
 // MAIN FUNCTION
 // ============================================
 
-export async function runAgent(directoryPath) {
-  // console.log(`🔍 Reviewing: ${directoryPath}\n`); // Removed console.log
+export async function runAgent(directoryPath, apiKey) {
+  const ai = new GoogleGenAI({ apiKey });
 
   const History = [
     {
       role: "user",
-      parts: [
-        { text: `Review and fix all supported code in: ${directoryPath}` },
-      ],
+      parts: [{ text: `Review and fix all supported code in: ${directoryPath}` }],
     },
   ];
 
@@ -238,22 +148,16 @@ export async function runAgent(directoryPath) {
       },
     });
 
-    // Process ALL function calls at once
     if (result.functionCalls?.length > 0) {
-      // Execute all function calls
       for (const functionCall of result.functionCalls) {
         const { name, args } = functionCall;
-
-        // console.log(`📌 ${name}`); // Removed console.log
         const toolResponse = await tools[name](args);
 
-        // Add function call to history
         History.push({
           role: "model",
           parts: [{ functionCall }],
         });
 
-        // Add function response to history
         History.push({
           role: "user",
           parts: [
@@ -267,14 +171,14 @@ export async function runAgent(directoryPath) {
         });
       }
     } else {
-      console.log("\n" + result.text);
+      console.log(`\n${result.text}`);
       break;
     }
   }
 }
 
-// node agent.js ../tester
-
-const directory = process.argv[2] || ".";
-
-await runAgent(directory);
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const directory = process.argv[2] || ".";
+  const apiKey = await promptApiKey();
+  await runAgent(directory, apiKey);
+}
