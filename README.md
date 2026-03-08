@@ -51,7 +51,7 @@ Detects common vulnerabilities like:
 
 ## 📦 Prerequisites
 
-Before installation make sure you have:
+Before installation, make sure you have:
 
 - **Node.js** v18 or higher
 - **Google Gemini API Key**
@@ -88,12 +88,6 @@ npm start <path-to-directory>
 
 ```bash
 npm start ./my-project
-```
-
-Run on current directory:
-
-```bash
-npm start
 ```
 
 ---
